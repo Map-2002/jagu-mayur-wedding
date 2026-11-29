@@ -57,9 +57,16 @@
     </script>
 
     <style>
-      html.gujarati body,
+      html.gujarati body {
+        font-family: "Noto Sans Gujarati", "Inter", system-ui, sans-serif;
+      }
+
       html.gujarati .font-serif {
-        font-family: "Noto Sans Gujarati", system-ui, sans-serif;
+        font-family: "Noto Sans Gujarati", "Cormorant Garamond", Georgia, serif;
+      }
+
+      html.gujarati [class*="tracking-"]:not(h1):not(header a) {
+        letter-spacing: normal;
       }
 
       /* Subtle Botanical Hero Wash */
@@ -76,6 +83,38 @@
             transparent 45%
           ),
           linear-gradient(180deg, #faf8f3 0%, #f2f6f3 100%);
+      }
+
+      /* Auto-Scrolling Sagai Reel */
+      @keyframes sagai-marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .sagai-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: sagai-marquee 28s linear infinite;
+        will-change: transform;
+      }
+
+      .sagai-marquee-wrapper:hover .sagai-marquee-track,
+      .sagai-marquee-wrapper:focus-within .sagai-marquee-track,
+      .sagai-marquee-wrapper.is-paused .sagai-marquee-track {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sagai-marquee-wrapper {
+          overflow-x: auto;
+        }
+        .sagai-marquee-track {
+          animation: none;
+        }
       }
     </style>
   </head>
@@ -318,7 +357,7 @@
         </div>
 
         <p
-          class="text-xs sm:text-sm uppercase tracking-[0.28em] text-charcoal-muted mb-4"
+          class="text-xs sm:text-sm uppercase tracking-[0.28em] text-charcoal-muted mb-3"
         >
           Together With Their Families
         </p>
@@ -332,7 +371,7 @@
         </h1>
 
         <p
-          class="mt-6 text-sm sm:text-base text-charcoal-muted font-light max-w-md mx-auto leading-relaxed"
+          class="mt-4 text-sm sm:text-base text-charcoal-muted font-light max-w-md mx-auto leading-relaxed"
         >
           Joyfully invite you to celebrate their love, laughter, and the
           beginning of forever.
@@ -448,7 +487,7 @@
       id="our-story"
       class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory-warm"
     >
-      <div class="max-w-5xl mx-auto">
+      <div class="max-w-6xl mx-auto">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-16">
           <p
@@ -466,17 +505,17 @@
           </div>
         </div>
 
-        <!-- 3-Step Milestone Timeline -->
+        <!-- 4-Step Milestone Timeline -->
         <div class="relative">
           <!-- Connecting line on desktop -->
           <div
-            class="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-sage-border"
+            class="hidden lg:block absolute top-8 left-[12%] right-[12%] h-px bg-sage-border"
           ></div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-            <!-- Milestone 1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Milestone 1: First Video Call -->
             <article
-              class="relative flex flex-col items-center text-center bg-white p-8 rounded-3xl border border-sage-border shadow-sm"
+              class="relative flex flex-col items-center text-center bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm"
             >
               <div
                 class="relative z-10 w-16 h-16 rounded-full bg-sage-soft text-sage-deep flex items-center justify-center mb-6 border-4 border-white shadow-sm"
@@ -486,22 +525,21 @@
               <span
                 class="text-xs uppercase tracking-[0.2em] text-gold-subtle font-medium mb-2"
               >
-                The First Hello
+                August 8
               </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">
-                Paths Crossed
+                First Video Call
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed">
-                What began as a casual conversation between Jagruti and Mayur
-                quickly turned into hours of shared stories, effortless
-                laughter, and the realization that something special had
-                started.
+                Jagruti and Mayur spoke for the very first time on a video
+                call—what started as a simple conversation quickly turned into
+                effortless laughter and an instant connection.
               </p>
             </article>
 
-            <!-- Milestone 2 -->
+            <!-- Milestone 2: First In-Person Meeting -->
             <article
-              class="relative flex flex-col items-center text-center bg-white p-8 rounded-3xl border border-sage-border shadow-sm"
+              class="relative flex flex-col items-center text-center bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm"
             >
               <div
                 class="relative z-10 w-16 h-16 rounded-full bg-sage-soft text-sage-deep flex items-center justify-center mb-6 border-4 border-white shadow-sm"
@@ -511,26 +549,50 @@
               <span
                 class="text-xs uppercase tracking-[0.2em] text-gold-subtle font-medium mb-2"
               >
-                The Proposal
+                October 20
               </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">
-                Forever Begins
+                First Time Meeting
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed">
-                Surrounded by quiet greenery at golden hour, Jagruti and Mayur
-                promised to walk through every season of life side by
-                side—marking the happiest "yes" of their lives.
+                After weeks of heartfelt conversations, Jagruti and Mayur
+                finally met in person for the first time—making every shared
+                smile feel completely natural.
               </p>
             </article>
 
-            <!-- Milestone 3 -->
+            <!-- Milestone 3: Sagai / Engagement -->
             <article
-              class="relative flex flex-col items-center text-center bg-white p-8 rounded-3xl border border-sage-border shadow-sm"
+              class="relative flex flex-col items-center text-center bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm"
             >
               <div
                 class="relative z-10 w-16 h-16 rounded-full bg-sage-soft text-sage-deep flex items-center justify-center mb-6 border-4 border-white shadow-sm"
               >
                 <span class="font-serif text-2xl font-semibold">03</span>
+              </div>
+              <span
+                class="text-xs uppercase tracking-[0.2em] text-gold-subtle font-medium mb-2"
+              >
+                November 1
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">
+                Sagai &amp; Engagement
+              </h3>
+              <p class="text-sm text-charcoal-muted leading-relaxed">
+                With the blessings of both families, Jagruti and Mayur
+                celebrated their Sagai and got engaged—officially beginning
+                their journey together toward forever.
+              </p>
+            </article>
+
+            <!-- Milestone 4: The Big Day -->
+            <article
+              class="relative flex flex-col items-center text-center bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm"
+            >
+              <div
+                class="relative z-10 w-16 h-16 rounded-full bg-sage-soft text-sage-deep flex items-center justify-center mb-6 border-4 border-white shadow-sm"
+              >
+                <span class="font-serif text-2xl font-semibold">04</span>
               </div>
               <span
                 class="text-xs uppercase tracking-[0.2em] text-gold-subtle font-medium mb-2"
@@ -547,6 +609,150 @@
               </p>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       3.5. Sagai Memories Auto-Scrolling Reel
+       ========================================================= -->
+    <section
+      id="sagai-gallery"
+      class="py-16 sm:py-24 bg-ivory-cream/60 border-t border-sage-border overflow-hidden"
+    >
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10 sm:mb-12">
+        <p
+          class="text-xs uppercase tracking-[0.28em] text-sage-deep font-medium mb-3"
+        >
+          November 1 • Sagai
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal">
+          Sagai Memories
+        </h2>
+        <p class="mt-3 text-sm text-charcoal-muted max-w-lg mx-auto">
+          A few cherished moments from our engagement celebration. Tap any photo to view larger.
+        </p>
+      </div>
+
+      <div
+        id="sagai-reel-wrapper"
+        class="sagai-marquee-wrapper relative max-w-[1440px] mx-auto overflow-hidden"
+      >
+        <div
+          class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F7F4ED] to-transparent z-10"
+        ></div>
+        <div
+          class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#F7F4ED] to-transparent z-10"
+        ></div>
+
+        <div id="sagai-marquee-track" class="sagai-marquee-track py-2">
+          <!-- Set A -->
+          <button
+            type="button"
+            data-sagai-idx="0"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-sage-deep/40"
+          >
+            <img
+              src="images/sagai/1.jpeg"
+              alt="Jagruti and Mayur Sagai photo 1"
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="1"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-sage-deep/40"
+          >
+            <img
+              src="images/sagai/2.jpeg"
+              alt="Jagruti and Mayur Sagai photo 2"
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="2"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-sage-deep/40"
+          >
+            <img
+              src="images/sagai/3.jpeg"
+              alt="Jagruti and Mayur Sagai photo 3"
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="3"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-sage-deep/40"
+          >
+            <img
+              src="images/sagai/4.jpeg"
+              alt="Jagruti and Mayur Sagai photo 4"
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+
+          <!-- Set B (duplicate for seamless loop) -->
+          <button
+            type="button"
+            data-sagai-idx="0"
+            tabindex="-1"
+            aria-hidden="true"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="images/sagai/1.jpeg"
+              alt=""
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="1"
+            tabindex="-1"
+            aria-hidden="true"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="images/sagai/2.jpeg"
+              alt=""
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="2"
+            tabindex="-1"
+            aria-hidden="true"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="images/sagai/3.jpeg"
+              alt=""
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
+          <button
+            type="button"
+            data-sagai-idx="3"
+            tabindex="-1"
+            aria-hidden="true"
+            class="group shrink-0 mr-4 sm:mr-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="images/sagai/4.jpeg"
+              alt=""
+              decoding="async"
+              class="h-64 sm:h-80 w-auto rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            />
+          </button>
         </div>
       </div>
     </section>
@@ -582,25 +788,17 @@
             class="flex flex-col justify-between bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
           >
             <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span
-                  class="text-xs font-semibold uppercase tracking-widest text-sage-deep"
-                >
-                  Day One • Morning
-                </span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-gold-soft text-charcoal"
-                >
-                  Pastels &amp; Floral
-                </span>
-              </div>
+              <span
+                class="inline-block text-xs font-semibold uppercase tracking-widest text-sage-deep mb-4"
+              >
+                Day One • Morning
+              </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-2">
                 Mehendi &amp; Haldi
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed mb-6">
-                A sun-drenched garden celebration with intricate henna artistry,
-                marigold petals, acoustic melodies, and refreshing afternoon
-                bites.
+                Celebrate the joyful Mehendi &amp; Haldi ceremony with family,
+                music, and blessings.
               </p>
             </div>
             <div class="pt-5 border-t border-sage-border space-y-2.5 text-sm">
@@ -672,25 +870,17 @@
             class="flex flex-col justify-between bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
           >
             <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span
-                  class="text-xs font-semibold uppercase tracking-widest text-sage-deep"
-                >
-                  Day One • Evening
-                </span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-sage-soft text-sage-deep"
-                >
-                  Festive Indo-Western
-                </span>
-              </div>
+              <span
+                class="inline-block text-xs font-semibold uppercase tracking-widest text-sage-deep mb-4"
+              >
+                Day One • Evening
+              </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-2">
                 Sangeet Night
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed mb-6">
-                An unforgettable evening under fairy lights with family dance
-                performances, live music, signature cocktails, and a starlit
-                dinner.
+                An evening starting with dinner together, followed by Garba,
+                music, and dancing with family.
               </p>
             </div>
             <div class="pt-5 border-t border-sage-border space-y-2.5 text-sm">
@@ -762,25 +952,17 @@
             class="flex flex-col justify-between bg-white p-7 sm:p-8 rounded-3xl border-2 border-sage-deep/40 shadow-md"
           >
             <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span
-                  class="text-xs font-semibold uppercase tracking-widest text-sage-deep"
-                >
-                  Day Two • Morning
-                </span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-sage-soft text-sage-deep"
-                >
-                  Traditional Indian
-                </span>
-              </div>
+              <span
+                class="inline-block text-xs font-semibold uppercase tracking-widest text-sage-deep mb-4"
+              >
+                Day Two • Morning
+              </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-2">
                 Wedding Ceremony
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed mb-6">
-                Celebrate the sacred union of Jagruti &amp; Mayur under a
-                traditional mandap, followed by a celebratory lunch
-                with family.
+                Traditional wedding rituals for Jagruti &amp; Mayur under the
+                mandap, followed by lunch with family.
               </p>
             </div>
             <div class="pt-5 border-t border-sage-border space-y-2.5 text-sm">
@@ -852,25 +1034,17 @@
             class="flex flex-col justify-between bg-white p-7 sm:p-8 rounded-3xl border border-sage-border shadow-sm hover:shadow-md transition-shadow"
           >
             <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span
-                  class="text-xs font-semibold uppercase tracking-widest text-sage-deep"
-                >
-                  Day Two • Evening
-                </span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-gold-soft text-charcoal"
-                >
-                  Formal / Black Tie
-                </span>
-              </div>
+              <span
+                class="inline-block text-xs font-semibold uppercase tracking-widest text-sage-deep mb-4"
+              >
+                Day Two • Evening
+              </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-2">
                 Evening Reception
               </h3>
               <p class="text-sm text-charcoal-muted leading-relaxed mb-6">
-                Raise a toast to the newlyweds at a candlelit gala featuring
-                heartfelt speeches, a curated multi-course dinner, and dancing
-                into the night.
+                Meet Jagruti &amp; Mayur, share your warm wishes and blessings,
+                and enjoy dinner together.
               </p>
             </div>
             <div class="pt-5 border-t border-sage-border space-y-2.5 text-sm">
@@ -1046,6 +1220,17 @@
           class="bg-white p-6 sm:p-10 rounded-[2rem] border border-sage-border shadow-sm"
         >
           <form id="rsvp-form" novalidate class="space-y-6">
+            <!-- Anti-Spam Honeypot -->
+            <input
+              id="rsvp-botcheck"
+              type="checkbox"
+              name="botcheck"
+              class="hidden"
+              style="display: none"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <!-- Name & Email -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
@@ -1060,6 +1245,7 @@
                   name="name"
                   type="text"
                   required
+                  maxlength="120"
                   placeholder="e.g., Ananya Patel"
                   class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
                 />
@@ -1077,6 +1263,7 @@
                   name="email"
                   type="email"
                   required
+                  maxlength="254"
                   placeholder="e.g., ananya@example.com"
                   class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
                 />
@@ -1258,6 +1445,7 @@
                   id="dietary-notes"
                   name="dietary"
                   rows="3"
+                  maxlength="500"
                   placeholder="e.g., Vegetarian, Jain, gluten-free, allergies, or a song request for the Sangeet!"
                   class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
                 ></textarea>
@@ -1406,6 +1594,48 @@
       </div>
     </footer>
 
+    <!-- Sagai Photo Lightbox Modal -->
+    <div
+      id="sagai-lightbox"
+      class="hidden fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <button
+        id="sagai-lightbox-close"
+        type="button"
+        aria-label="Close photo viewer"
+        class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white text-xl hover:bg-white/25 transition-colors"
+      >
+        &times;
+      </button>
+      <button
+        id="sagai-lightbox-prev"
+        type="button"
+        aria-label="Previous photo"
+        class="w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/25 mr-2 sm:mr-4 shrink-0 transition-colors"
+      >
+        &larr;
+      </button>
+      <div class="max-w-4xl max-h-[85vh] flex flex-col items-center">
+        <img
+          id="sagai-lightbox-img"
+          src=""
+          alt="Sagai photo preview"
+          class="max-h-[78vh] max-w-[82vw] w-auto rounded-2xl shadow-2xl object-contain"
+        />
+        <p id="sagai-lightbox-counter" class="mt-3 text-xs text-white/80 tracking-widest"></p>
+      </div>
+      <button
+        id="sagai-lightbox-next"
+        type="button"
+        aria-label="Next photo"
+        class="w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/25 ml-2 sm:ml-4 shrink-0 transition-colors"
+      >
+        &rarr;
+      </button>
+    </div>
+
     <!-- =========================================================
        Interactive JavaScript
        ========================================================= -->
@@ -1444,58 +1674,58 @@
           "RSVP Now": "હમણાં પ્રતિભાવ આપો",
           "View Schedule": "કાર્યક્રમ જુઓ",
           "How It All Began": "અમારી શરૂઆત",
-          "The First Hello": "પહેલી મુલાકાત",
-          "Paths Crossed": "અમારા રસ્તા મળ્યા",
-          "What began as a casual conversation between Jagruti and Mayur quickly turned into hours of shared stories, effortless laughter, and the realization that something special had started.":
-            "જાગૃતિ અને મયૂર વચ્ચેની એક સામાન્ય વાતચીત ધીમે ધીમે લાંબી વાતો, નિખાલસ હાસ્ય અને એક ખાસ સંબંધની સુંદર શરૂઆતમાં બદલાઈ ગઈ.",
-          "The Proposal": "સગાઈનો પ્રસ્તાવ",
-          "Forever Begins": "સાથનો સુંદર આરંભ",
-          "Surrounded by quiet greenery at golden hour, Jagruti and Mayur promised to walk through every season of life side by side—marking the happiest \"yes\" of their lives.":
-            "સાંજના સુંદર સમયે, હરિયાળી વચ્ચે જાગૃતિ અને મયૂરે જીવનની દરેક ઋતુમાં સાથે ચાલવાનું વચન આપ્યું—તેમના જીવનનો સૌથી ખુશીભર્યો 'હા'.",
-          "The Big Day": "લગ્નનો શુભ દિવસ",
+          "August 8": "૮ ઓગસ્ટ",
+          "First Video Call": "પહેલો વિડિઓ કૉલ",
+          "Jagruti and Mayur spoke for the very first time on a video call—what started as a simple conversation quickly turned into effortless laughter and an instant connection.":
+            "જાગૃતિ અને મયૂરે પહેલી વાર વિડિઓ કૉલ પર વાત કરી. થોડી જ વારમાં સામાન્ય વાતો હસી-મજાક અને દિલની વાતોમાં બદલાઈ ગઈ.",
+          "October 20": "૨૦ ઓક્ટોબર",
+          "First Time Meeting": "પહેલી મુલાકાત",
+          "After weeks of heartfelt conversations, Jagruti and Mayur finally met in person for the first time—making every shared smile feel completely natural.":
+            "ઘણા દિવસની વાતો પછી જાગૃતિ અને મયૂર પહેલી વાર રૂબરૂ મળ્યા. પહેલી જ મુલાકાતમાં બંનેને એકબીજા સાથે ખૂબ જ સરસ અને પોતાનું લાગ્યું.",
+          "November 1": "૧ નવેમ્બર",
+          "Sagai & Engagement": "અમારી સગાઈ",
+          "With the blessings of both families, Jagruti and Mayur celebrated their Sagai and got engaged—officially beginning their journey together toward forever.":
+            "બંને પરિવારના આશીર્વાદ સાથે જાગૃતિ અને મયૂરની સગાઈ થઈ, અને સાથે જીવનભર ચાલવાની સુંદર શરૂઆત થઈ.",
+          "The Big Day": "લગ્નનો દિવસ",
           "Now, Jagruti & Mayur cannot wait to gather their cherished family and friends to celebrate their wedding day with music, warmth, and unforgettable memories.":
-            "જાગૃતિ અને મયૂર પોતાના પરિવારજનો અને મિત્રોની સાથે સંગીત, પ્રેમ અને યાદગાર પળોથી ભરેલો આ શુભ દિવસ ઉજવવા આતુર છે.",
+            "હવે જાગૃતિ અને મયૂર પોતાના પરિવાર અને મિત્રો સાથે સંગીત, ખુશી અને યાદગાર પળો સાથે લગ્ન ઉજવવા ખૂબ ઉત્સાહિત છે.",
           "The Celebrations": "ઉજવણીના પ્રસંગો",
           "Wedding Schedule": "લગ્ન કાર્યક્રમ",
           "Join Jagruti & Mayur across two joyful days of traditions, music, and celebration.":
             "પરંપરા, સંગીત અને આનંદથી ભરેલા બે દિવસના ઉત્સવમાં જાગૃતિ અને મયૂર સાથે જોડાઓ.",
           "Day One • Morning": "પહેલો દિવસ • સવાર",
-          "Pastels & Floral": "હળવા રંગો અને ફૂલછાંટ",
           "Mehendi & Haldi": "મહેંદી અને હળદર",
-          "A sun-drenched garden celebration with intricate henna artistry, marigold petals, acoustic melodies, and refreshing afternoon bites.":
-            "મહેંદીની સુંદર કળા, ગલગોટાનાં ફૂલો, મધુર સંગીત અને સ્વાદિષ્ટ નાસ્તા સાથે આનંદભરી ઉજવણી.",
+          "Celebrate the joyful Mehendi & Haldi ceremony with family, music, and blessings.":
+            "પરિવાર અને સંગીત સાથે હળદર અને મહેંદીની ખુશીભરી ઉજવણી.",
           "Wednesday, February 10, 2027": "બુધવાર, ૧૦ ફેબ્રુઆરી, ૨૦૨૭",
           "11:00 AM – 3:00 PM": "સવારે ૧૧:૦૦થી બપોરે ૩:૦૦",
-          "Karol, Surendranagar, Gujarat": "કરોલ, સુરેન્દ્રનગર, ગુજરાત",
+          "Karol, Surendranagar, Gujarat": "કારોલ, સુરેન્દ્રનગર, ગુજરાત",
           "Day One • Evening": "પહેલો દિવસ • સાંજ",
-          "Festive Indo-Western": "ઉત્સવી ઇન્ડો-વેસ્ટર્ન",
           "Sangeet Night": "સંગીત સંધ્યા",
-          "An unforgettable evening under fairy lights with family dance performances, live music, signature cocktails, and a starlit dinner.":
-            "ઝગમગતી રોશની, પરિવારનાં નૃત્યો, જીવંત સંગીત અને તારાઓની છાંયે રાત્રિભોજન સાથે યાદગાર સાંજ.",
+          "An evening starting with dinner together, followed by Garba, music, and dancing with family.":
+            "પહેલા જમણવાર અને ત્યારબાદ પરિવાર સાથે ગરબા, સંગીત અને ડાન્સની મજા.",
           "7:00 PM – 11:00 PM": "સાંજે ૭:૦૦થી રાત્રે ૧૧:૦૦",
           "Day Two • Morning": "બીજો દિવસ • સવાર",
-          "Traditional Indian": "પરંપરાગત ભારતીય",
           "Wedding Ceremony": "લગ્નવિધિ",
-          "Celebrate the sacred union of Jagruti & Mayur under a traditional mandap, followed by a celebratory lunch with family.":
-            "પરંપરાગત મંડપમાં જાગૃતિ અને મયૂરના પવિત્ર લગ્નબંધનની ઉજવણીમાં જોડાઓ. ત્યારબાદ પરિવાર સાથે ભોજન રહેશે.",
+          "Traditional wedding rituals for Jagruti & Mayur under the mandap, followed by lunch with family.":
+            "મંડપમાં જાગૃતિ અને મયૂરના પરંપરાગત લગ્નના રીત-રિવાજો, અને ત્યારબાદ પરિવાર સાથે જમણવાર.",
           "Thursday, February 11, 2027": "ગુરુવાર, ૧૧ ફેબ્રુઆરી, ૨૦૨૭",
           "10:30 AM – 1:30 PM": "સવારે ૧૦:૩૦થી બપોરે ૧:૩૦",
           "Day Two • Evening": "બીજો દિવસ • સાંજ",
-          "Formal / Black Tie": "ઔપચારિક પોશાક",
-          "Evening Reception": "સાંજનું સ્વાગત સમારંભ",
-          "Raise a toast to the newlyweds at a candlelit gala featuring heartfelt speeches, a curated multi-course dinner, and dancing into the night.":
-            "હૃદયસ્પર્શી શુભેચ્છાઓ, ખાસ ભોજન અને રાત સુધીના નૃત્ય સાથે નવદંપતીના સન્માનમાં યાદગાર સમારંભ.",
+          "Evening Reception": "સાંજનું રીસેપ્શન",
+          "Meet Jagruti & Mayur, share your warm wishes and blessings, and enjoy dinner together.":
+            "જાગૃતિ અને મયૂરને શુભેચ્છાઓ અને આશીર્વાદ આપવા માટે મુલાકાત, અને ત્યારબાદ જમણવાર.",
           "7:30 PM Onwards": "સાંજે ૭:૩૦ વાગ્યાથી",
           "Accommodations & Logistics": "રોકાણ અને વ્યવસ્થા",
           "Haldi, Sangeet, the reception, and guest stay will be in Karol. The wedding ceremony will be at Vankar Samaj Bhavan in Joravarnagar.":
-            "હળદર, સંગીત, સ્વાગત સમારંભ અને મહેમાનોનું રોકાણ કરોલમાં રહેશે. લગ્નવિધિ જોરાવરનગરના વણકર સમાજ ભવનમાં યોજાશે.",
+            "હળદર, સંગીત, રીસેપ્શન અને મહેમાનોનું રોકાણ કારોલમાં રહેશે. લગ્નવિધિ જોરાવરનગરના વણકર સમાજ ભવનમાં યોજાશે.",
           "Haldi, Sangeet, Reception & Stay":
-            "હળદર, સંગીત, સ્વાગત સમારંભ અને રોકાણ",
-          "Karol, Surendranagar": "કરોલ, સુરેન્દ્રનગર",
+            "હળદર, સંગીત, રીસેપ્શન અને રોકાણ",
+          "Karol, Surendranagar": "કારોલ, સુરેન્દ્રનગર",
           "The celebrations on February 10 and the evening reception on February 11, along with guest accommodation, will be in Karol, Gujarat.":
-            "૧૦ ફેબ્રુઆરીના પ્રસંગો, ૧૧ ફેબ્રુઆરીનો સાંજનો સ્વાગત સમારંભ અને મહેમાનોનું રોકાણ કરોલ, ગુજરાતમાં રહેશે.",
+            "૧૦ ફેબ્રુઆરીના પ્રસંગો, ૧૧ ફેબ્રુઆરીનું સાંજનું રીસેપ્શન અને મહેમાનોનું રોકાણ કારોલ, ગુજરાતમાં રહેશે.",
           "Open Karol location in Google Maps":
-            "કરોલનું સ્થળ Google Maps પર જુઓ",
+            "કારોલનું સ્થળ Google Maps પર જુઓ",
           "Vankar Samaj Bhavan": "વણકર સમાજ ભવન",
           "Join us for the wedding ceremony in Joravarnagar, Surendranagar, Gujarat.":
             "જોરાવરનગર, સુરેન્દ્રનગર, ગુજરાતમાં યોજાનારી લગ્નવિધિમાં પધારો.",
@@ -1541,6 +1771,10 @@
             "૧૧ ફેબ્રુઆરી, ૨૦૨૭ • #JagrutiAndMayur",
           "With love and gratitude — we cannot wait to celebrate with you.":
             "પ્રેમ અને આભાર સાથે — તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ.",
+          "November 1 • Sagai": "૧ નવેમ્બર • સગાઈ",
+          "Sagai Memories": "સગાઈની યાદગાર પળો",
+          "A few cherished moments from our engagement celebration. Tap any photo to view larger.":
+            "અમારી સગાઈની ઉજવણીની કેટલીક ખાસ પળો. મોટો ફોટો જોવા કોઈપણ ફોટા પર ક્લિક કરો.",
         };
         const reverseTranslations = Object.fromEntries(
           Object.entries(gujaratiTranslations).map(([english, gujarati]) => [
@@ -1552,18 +1786,10 @@
           "Mehendi & Haldi (Feb 10)": "મહેંદી અને હળદર (૧૦ ફેબ્રુઆરી)",
           "Sangeet Night (Feb 10)": "સંગીત સંધ્યા (૧૦ ફેબ્રુઆરી)",
           "Wedding Ceremony (Feb 11)": "લગ્નવિધિ (૧૧ ફેબ્રુઆરી)",
-          "Evening Reception (Feb 11)": "સાંજનો સ્વાગત સમારંભ (૧૧ ફેબ્રુઆરી)",
+          "Evening Reception (Feb 11)": "સાંજનું રીસેપ્શન (૧૧ ફેબ્રુઆરી)",
         };
         const savedLanguage = localStorage.getItem("wedding-language");
-        const browserPrefersGujarati = (navigator.languages || [
-          navigator.language,
-        ]).some((language) => language?.toLowerCase().startsWith("gu"));
-        let currentLanguage =
-          savedLanguage === "gu" || savedLanguage === "en"
-            ? savedLanguage
-            : browserPrefersGujarati
-              ? "gu"
-              : "en";
+        let currentLanguage = savedLanguage === "en" ? "en" : "gu";
         let lastRsvp = null;
 
         function translateTextNodes(language) {
@@ -1676,6 +1902,24 @@
               language === "gu"
                 ? "જાગૃતિ અને મયૂરના લગ્ન સુધીનો સમય"
                 : "Countdown to Jagruti and Mayur's wedding",
+            );
+          document
+            .getElementById("sagai-lightbox-close")
+            .setAttribute(
+              "aria-label",
+              language === "gu" ? "ફોટો બંધ કરો" : "Close photo viewer",
+            );
+          document
+            .getElementById("sagai-lightbox-prev")
+            .setAttribute(
+              "aria-label",
+              language === "gu" ? "પહેલાનો ફોટો" : "Previous photo",
+            );
+          document
+            .getElementById("sagai-lightbox-next")
+            .setAttribute(
+              "aria-label",
+              language === "gu" ? "આગળનો ફોટો" : "Next photo",
             );
           document.getElementById("guest-name").placeholder =
             language === "gu" ? "દા.ત., અનન્યા પટેલ" : "e.g., Ananya Patel";
@@ -1810,6 +2054,11 @@
           }
 
           const attending = attendance === "Joyfully Accepts";
+          const botcheckInput = document.getElementById("rsvp-botcheck");
+          if (botcheckInput && botcheckInput.checked) {
+            return;
+          }
+
           const response = {
             name,
             email,
@@ -1828,11 +2077,35 @@
             currentLanguage === "gu" ? "મોકલી રહ્યું છે..." : "Sending...";
 
           try {
-            await fetch(RSVP_ENDPOINT, {
+            const res = await fetch(RSVP_ENDPOINT, {
               method: "POST",
-              mode: "no-cors",
+              redirect: "follow",
               body: requestBody,
             });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const rawText = await res.text();
+            if (rawText) {
+              try {
+                const data = JSON.parse(rawText);
+                if (
+                  data &&
+                  (data.ok === false ||
+                    data.success === false ||
+                    data.status === "error" ||
+                    data.result === "error")
+                ) {
+                  throw new Error(data.message || data.error || "Apps Script error");
+                }
+              } catch (parseError) {
+                if (parseError instanceof SyntaxError) {
+                  // Plain-text 2xx response from Apps Script is treated as success.
+                } else {
+                  throw parseError;
+                }
+              }
+            }
             lastRsvp = response;
             renderRsvpConfirmation(lastRsvp);
             rsvpForm.classList.add("hidden");
@@ -1857,6 +2130,68 @@
         rsvpEditBtn.addEventListener("click", () => {
           rsvpConfirmation.classList.add("hidden");
           rsvpForm.classList.remove("hidden");
+        });
+
+        /* 4. Sagai Memories Reel Lightbox */
+        const sagaiPhotos = [
+          "images/sagai/1.jpeg",
+          "images/sagai/2.jpeg",
+          "images/sagai/3.jpeg",
+          "images/sagai/4.jpeg",
+        ];
+        const sagaiReelWrapper = document.getElementById("sagai-reel-wrapper");
+        const sagaiMarqueeTrack = document.getElementById("sagai-marquee-track");
+        const sagaiLightbox = document.getElementById("sagai-lightbox");
+        const sagaiLightboxImg = document.getElementById("sagai-lightbox-img");
+        const sagaiLightboxCounter = document.getElementById(
+          "sagai-lightbox-counter",
+        );
+        const sagaiLightboxClose = document.getElementById(
+          "sagai-lightbox-close",
+        );
+        const sagaiLightboxPrev = document.getElementById("sagai-lightbox-prev");
+        const sagaiLightboxNext = document.getElementById("sagai-lightbox-next");
+        let sagaiLightboxIdx = 0;
+
+        function renderSagaiLightbox() {
+          sagaiLightboxImg.src = sagaiPhotos[sagaiLightboxIdx];
+          sagaiLightboxImg.alt = `Jagruti and Mayur Sagai photo ${sagaiLightboxIdx + 1}`;
+          sagaiLightboxCounter.textContent = `${sagaiLightboxIdx + 1} / ${sagaiPhotos.length}`;
+        }
+
+        function openSagaiLightbox(idx) {
+          sagaiLightboxIdx =
+            (idx + sagaiPhotos.length) % sagaiPhotos.length;
+          renderSagaiLightbox();
+          sagaiReelWrapper.classList.add("is-paused");
+          sagaiLightbox.classList.remove("hidden");
+        }
+
+        function closeSagaiLightbox() {
+          sagaiLightbox.classList.add("hidden");
+          sagaiReelWrapper.classList.remove("is-paused");
+        }
+
+        sagaiMarqueeTrack.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-sagai-idx]");
+          if (!btn) return;
+          openSagaiLightbox(Number(btn.dataset.sagaiIdx));
+        });
+        sagaiLightboxClose.addEventListener("click", closeSagaiLightbox);
+        sagaiLightboxPrev.addEventListener("click", () => {
+          openSagaiLightbox(sagaiLightboxIdx - 1);
+        });
+        sagaiLightboxNext.addEventListener("click", () => {
+          openSagaiLightbox(sagaiLightboxIdx + 1);
+        });
+        sagaiLightbox.addEventListener("click", (e) => {
+          if (e.target === sagaiLightbox) closeSagaiLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (sagaiLightbox.classList.contains("hidden")) return;
+          if (e.key === "Escape") closeSagaiLightbox();
+          if (e.key === "ArrowLeft") openSagaiLightbox(sagaiLightboxIdx - 1);
+          if (e.key === "ArrowRight") openSagaiLightbox(sagaiLightboxIdx + 1);
         });
       })();
     </script>
