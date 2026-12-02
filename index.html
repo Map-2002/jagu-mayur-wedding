@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
     <link
@@ -20,7 +20,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind Custom Botanical Sage Palette Configuration -->
+    <!-- Tailwind Custom Cream, Burgundy & Botanical Palette Configuration -->
     <script>
       tailwind.config = {
         theme: {
@@ -28,27 +28,28 @@
             fontFamily: {
               serif: ['"Cormorant Garamond"', "Georgia", "serif"],
               sans: ['"Inter"', "system-ui", "sans-serif"],
+              script: ['"Pinyon Script"', "cursive"],
             },
             colors: {
               sage: {
-                deep: "#4A6352", // Deep Sage Green (Primary Accent)
-                hover: "#3A5041", // Darker Sage for Hover States
-                eucalyptus: "#7C9684", // Soft Eucalyptus
-                soft: "#E5EFE8", // Soft Botanical Tint
-                mist: "#F2F6F3", // Light Sage Section Wash
-                border: "#D5E0D8", // Delicate Sage Border
+                deep: "#4A2528", // Deep Burgundy (Primary Accent)
+                hover: "#381B1D", // Darker Burgundy for Hover States
+                eucalyptus: "#8E9A84", // Soft Botanical Olive-Sage
+                soft: "#F3E7E2", // Soft Blush Tint
+                mist: "#F3EAE0", // Warm Cream-Blush Section Wash
+                border: "#E2D5CB", // Delicate Champagne Border
               },
               ivory: {
-                warm: "#FAF8F3", // Warm Ivory Background
-                cream: "#F4F0E8", // Soft Cream Surface
+                warm: "#F7F2EB", // Warm Cream Background
+                cream: "#EFE5DA", // Soft Parchment Surface
               },
               charcoal: {
-                DEFAULT: "#2B312D", // Muted Charcoal Text
-                muted: "#5A655E", // Secondary Muted Text
+                DEFAULT: "#2B2523", // Deep Espresso Text
+                muted: "#6E625D", // Warm Taupe Muted Text
               },
               gold: {
-                subtle: "#B89B62", // Subtle Gold Accent
-                soft: "#F4EDE0", // Soft Gold Tint
+                subtle: "#B98A80", // Dusty Rose / Terracotta Gold Accent
+                soft: "#EAD7CF", // Soft Blush Champagne Tint
               },
             },
           },
@@ -69,20 +70,20 @@
         letter-spacing: normal;
       }
 
-      /* Subtle Botanical Hero Wash */
+      /* Subtle Cream, Blush & Botanical Hero Wash */
       .botanical-hero-bg {
         background:
           radial-gradient(
             circle at 15% 20%,
-            rgba(124, 150, 132, 0.16) 0%,
-            transparent 45%
+            rgba(234, 215, 207, 0.55) 0%,
+            transparent 48%
           ),
           radial-gradient(
             circle at 85% 80%,
-            rgba(184, 155, 98, 0.12) 0%,
-            transparent 45%
+            rgba(142, 154, 132, 0.16) 0%,
+            transparent 48%
           ),
-          linear-gradient(180deg, #faf8f3 0%, #f2f6f3 100%);
+          linear-gradient(180deg, #f7f2eb 0%, #f3eae0 100%);
       }
 
       /* Auto-Scrolling Sagai Reel */
@@ -263,28 +264,319 @@
         transform: scaleX(1);
       }
 
-      .hero-stagger-1 {
+      .hero-stagger-1,
+      .hero-stagger-2,
+      .hero-stagger-3,
+      .hero-stagger-4,
+      .hero-stagger-5,
+      .hero-stagger-6 {
+        opacity: 0;
+      }
+
+      body.envelope-opened .hero-stagger-1 {
         animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
       }
 
-      .hero-stagger-2 {
+      body.envelope-opened .hero-stagger-2 {
         animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
       }
 
-      .hero-stagger-3 {
+      body.envelope-opened .hero-stagger-3 {
         animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
       }
 
-      .hero-stagger-4 {
+      body.envelope-opened .hero-stagger-4 {
         animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
       }
 
-      .hero-stagger-5 {
+      body.envelope-opened .hero-stagger-5 {
         animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
       }
 
-      .hero-stagger-6 {
+      body.envelope-opened .hero-stagger-6 {
         animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+      }
+
+      /* Scroll Cue */
+
+      @keyframes scroll-line-breathe {
+        0%,
+        100% {
+          transform: scaleY(0.5);
+          opacity: 0.45;
+        }
+        50% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+      }
+
+      .scroll-cue-line {
+        transform-origin: top;
+        animation: scroll-line-breathe 2.2s ease-in-out infinite;
+      }
+
+      /* 3D Split Wax-Seal Envelope Intro (Framer 5-stage sequence) */
+      .envelope-overlay {
+        background-color: #ede3d6;
+        background-image:
+          radial-gradient(
+            70% 60% at 50% 42%,
+            rgba(255, 250, 242, 0.95) 0%,
+            rgba(240, 230, 216, 0.6) 45%,
+            rgba(196, 176, 152, 0.55) 100%
+          );
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.9s ease;
+      }
+
+      .envelope-overlay.is-reveal {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .envelope-overlay.is-dismissed {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .envelope-ui-fade {
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .envelope-overlay.is-cracking .envelope-ui-fade {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .envelope-ui-hint {
+        animation: envelope-hint-pulse 2.4s ease-in-out infinite;
+        transition: opacity 0.3s ease;
+      }
+
+      @keyframes envelope-hint-pulse {
+        0%,
+        100% {
+          opacity: 0.35;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      .envelope-overlay.is-cracking .envelope-ui-hint {
+        opacity: 0;
+        animation: none;
+        pointer-events: none;
+      }
+
+      .envelope-stage {
+        width: min(540px, 86vw, 95vh);
+        aspect-ratio: 100 / 66;
+        transform: translateY(0) scale(1);
+        transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .envelope-overlay.is-letter .envelope-stage {
+        transform: translateY(32%) scale(1);
+      }
+
+      .envelope-overlay.is-reveal .envelope-stage {
+        transform: translateY(32%) scale(1.08);
+        transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .envelope-float-layer {
+        animation: envelope-float 5s ease-in-out infinite;
+      }
+
+      .envelope-overlay.is-cracking .envelope-float-layer {
+        animation: none;
+        transform: translateY(0);
+      }
+
+      .envelope-body-tilt {
+        transform: perspective(1600px) rotateX(var(--env-rx, 0deg)) rotateY(var(--env-ry, 0deg));
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .envelope-overlay.is-cracking .envelope-body-tilt {
+        --env-rx: 0deg;
+        --env-ry: 0deg;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes envelope-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes envelope-shadow-breathe {
+        0%,
+        100% {
+          transform: scaleX(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scaleX(0.94);
+          opacity: 0.36;
+        }
+      }
+
+      .envelope-shadow {
+        animation: envelope-shadow-breathe 5s ease-in-out infinite;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .envelope-overlay.is-cracking .envelope-shadow {
+        animation: none;
+        transform: scaleX(1);
+        opacity: 0.45;
+      }
+
+      @keyframes envelope-shimmer-sweep {
+        0% {
+          transform: translateX(-120%);
+        }
+        45%,
+        100% {
+          transform: translateX(220%);
+        }
+      }
+
+      .envelope-shimmer-band {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 40%;
+        pointer-events: none;
+        background: linear-gradient(
+          100deg,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.28),
+          rgba(255, 255, 255, 0)
+        );
+        animation: envelope-shimmer-sweep 5.8s ease-in-out infinite;
+        transition: opacity 0.3s ease;
+      }
+
+      .envelope-overlay.is-cracking .envelope-shimmer-band {
+        opacity: 0;
+        animation: none;
+      }
+
+      .envelope-liner-pattern {
+        background-color: #4a2528;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'44'%20height%3D'44'%20viewBox%3D'0%200%2044%2044'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23D9B98A'%20stroke-width%3D'0.7'%20opacity%3D'0.55'%3E%3Cpath%20d%3D'M22%206c-5%205-5%2011%200%2016%205-5%205-11%200-16z'%2F%3E%3Cpath%20d%3D'M22%2022c-6-3-11-2-14%202%204%203%209%203%2014-2zM22%2022c6-3%2011-2%2014%202-4%203-9%203-14-2z'%2F%3E%3Ccircle%20cx%3D'22'%20cy%3D'30'%20r%3D'1.2'%20fill%3D'%23D9B98A'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      }
+
+      .envelope-flap {
+        z-index: 4;
+        transform-origin: 50% 0%;
+        transform-style: preserve-3d;
+        transform: perspective(1400px) rotateX(0deg);
+        transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      .envelope-flap-face {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .envelope-flap-back {
+        transform: rotateX(180deg);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .envelope-overlay.is-flap .envelope-flap {
+        transform: perspective(1400px) rotateX(178deg);
+      }
+
+      .envelope-overlay.is-letter .envelope-flap {
+        z-index: 0;
+      }
+
+      .envelope-letter {
+        z-index: 1;
+        transform: translateY(0) scale(1);
+        transition:
+          transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 1s ease;
+      }
+
+      .envelope-overlay.is-letter .envelope-letter {
+        z-index: 6;
+        transform: translateY(-95%) scale(1);
+        box-shadow: 0 28px 56px -12px rgba(43, 37, 35, 0.28);
+      }
+
+      .envelope-overlay.is-reveal .envelope-letter {
+        transform: translateY(-95%) scale(1.06);
+      }
+
+      @keyframes wax-seal-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.03);
+        }
+      }
+
+      @keyframes wax-seal-crack-left {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(-50%, 160%, 0) rotate(-28deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes wax-seal-crack-right {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(50%, 170%, 0) rotate(32deg);
+          opacity: 0;
+        }
+      }
+
+      .envelope-seal-pulse {
+        transform-origin: center;
+        animation: wax-seal-breathe 2.6s ease-in-out infinite;
+      }
+
+      .envelope-overlay.is-cracking .envelope-seal-pulse {
+        animation: none;
+      }
+
+      .envelope-seal-left-wrap,
+      .envelope-seal-right-wrap {
+        position: absolute;
+        inset: 0;
+        will-change: transform, opacity;
+      }
+
+      .envelope-overlay.is-cracking .envelope-seal-left-wrap {
+        animation: wax-seal-crack-left 0.9s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+      }
+
+      .envelope-overlay.is-cracking .envelope-seal-right-wrap {
+        animation: wax-seal-crack-right 0.95s cubic-bezier(0.5, 0, 0.75, 0) forwards;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -297,10 +589,20 @@
         .soft-pop,
         .hero-sparkle,
         .gold-pulse,
+        .scroll-cue-line,
+        .envelope-float-layer,
+        .envelope-shadow,
+        .envelope-shimmer-band,
+        .envelope-ui-hint,
+        .envelope-seal-pulse,
         .btn-sheen::after {
           animation: none;
+          opacity: 1;
         }
         .hero-sparkle {
+          display: none;
+        }
+        .envelope-overlay {
           display: none;
         }
       }
@@ -339,6 +641,234 @@
   <body
     class="bg-ivory-warm text-charcoal font-sans antialiased selection:bg-sage-soft selection:text-sage-deep overflow-x-hidden"
   >
+    <!-- =========================================================
+       0. Wax-Seal Envelope Intro Overlay
+       ========================================================= -->
+    <div
+      id="envelope-intro"
+      class="envelope-overlay fixed inset-0 z-[100] overflow-hidden flex flex-col items-center justify-center gap-6 px-4 py-8"
+    >
+      <button
+        id="envelope-skip"
+        type="button"
+        class="envelope-ui-fade absolute top-5 right-5 px-4 py-1.5 rounded-full border border-sage-border bg-white/80 text-xs font-medium text-charcoal-muted hover:text-charcoal hover:bg-white transition-colors"
+      >
+        Skip
+      </button>
+
+      <p class="envelope-ui-fade text-[11px] uppercase tracking-[0.38em] text-[#B98A80] font-medium">
+        You Are Warmly Invited
+      </p>
+
+      <div
+        id="envelope-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="Open the invitation"
+        class="envelope-stage group relative cursor-pointer focus:outline-none"
+      >
+        <div class="envelope-float-layer relative w-full h-full">
+          <div class="envelope-body-tilt relative w-full h-full">
+          <!-- Soft drop shadow -->
+          <div
+            aria-hidden="true"
+            class="envelope-shadow absolute left-[6%] right-[6%] -bottom-[10%] h-[16%] rounded-full bg-[#463022]/50 blur-[6px]"
+          ></div>
+
+          <!-- Envelope Body -->
+          <div
+            class="relative w-full h-full rounded-[3px] bg-[#E9DCCB] shadow-[0_1px_1px_rgba(60,40,30,0.12),0_24px_50px_-10px_rgba(60,40,30,0.35)] overflow-visible"
+          >
+            <!-- Burgundy Gold-Leaf Inner Liner -->
+            <div
+              class="envelope-liner-pattern absolute left-[2.5%] right-[2.5%] top-[2.5%] h-[60%] opacity-95"
+              style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 58%, 0 100%)"
+            ></div>
+
+            <!-- Inner Double-Bordered Invitation Card -->
+            <div
+              class="envelope-letter absolute left-[5.5%] right-[5.5%] top-[6%] h-[90%] rounded-[2px] bg-[#FFFCF6] shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_10px_30px_rgba(60,40,30,0.18),0_2px_4px_rgba(60,40,30,0.12)] flex flex-col items-center justify-center text-center px-6 text-[#2B2523]"
+            >
+              <div class="pointer-events-none absolute inset-[2.2%] border border-[#B98A5E]/75"></div>
+              <div class="pointer-events-none absolute inset-[3%] border-[0.5px] border-[#B98A5E]/50"></div>
+              <span class="font-script text-[clamp(18px,4.5vw,27px)] text-[#A9805A] leading-none">
+                J&amp;M
+              </span>
+              <span class="text-[clamp(7px,1.5vw,9px)] uppercase tracking-[0.34em] text-[#B98A80] mt-1.5 sm:mt-2">
+                Together With Their Families
+              </span>
+              <span class="font-script text-[clamp(30px,8vw,50px)] text-[#2B2523] leading-[1.1] mt-1">
+                Jagruti &amp; Mayur
+              </span>
+              <span class="font-serif italic text-[clamp(10px,2.4vw,14px)] text-[#6E625D]">
+                request the pleasure of your company
+              </span>
+              <span class="w-[12%] h-px bg-[#B98A5E]/60 my-1.5 sm:my-2"></span>
+              <span class="font-serif text-[clamp(12px,3vw,18px)] tracking-[0.22em] text-[#2B2523]">
+                11 · 02 · 2027
+              </span>
+              <span class="text-[clamp(7px,1.4vw,8.5px)] uppercase tracking-[0.3em] text-[#6E625D] mt-1">
+                Karol &amp; Joravarnagar
+              </span>
+            </div>
+
+            <!-- Front Envelope Pocket (SVG folds with gradient & inner shadow) -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 66"
+              preserveAspectRatio="none"
+              class="absolute inset-0 w-full h-full z-[3] pointer-events-none rounded-[3px]"
+            >
+              <defs>
+                <linearGradient id="envL" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#E9DCCB" />
+                  <stop offset="1" stop-color="#DCCBB6" />
+                </linearGradient>
+                <linearGradient id="envR" x1="1" x2="0" y1="0" y2="0">
+                  <stop offset="0" stop-color="#E9DCCB" />
+                  <stop offset="1" stop-color="#DCCBB6" />
+                </linearGradient>
+                <linearGradient id="envB" x1="0" x2="0" y1="1" y2="0">
+                  <stop offset="0" stop-color="#EFE4D5" />
+                  <stop offset="1" stop-color="#E2D3C0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 0 L47.5 37 Q50 38.6 47.5 40 L0 66 Z" fill="url(#envL)" />
+              <path d="M100 0 L52.5 37 Q50 38.6 52.5 40 L100 66 Z" fill="url(#envR)" />
+              <path d="M0 66 L46 31.5 Q50 29 54 31.5 L100 66 Z" fill="url(#envB)" />
+              <path d="M0 66 L46 31.5 Q50 29 54 31.5 L100 66" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.25" />
+            </svg>
+
+            <!-- Top 3D Opening Flap (Cream outside + Burgundy Gold-Leaf inside) -->
+            <div class="envelope-flap absolute inset-x-0 top-0 h-[61%] pointer-events-none">
+              <div
+                class="envelope-flap-face absolute inset-0"
+                style="clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%); background: linear-gradient(180deg, #E6D9C8 0%, #EFE5D7 55%, #E4D6C3 100%); filter: drop-shadow(0 3px 3px rgba(80,55,40,0.22));"
+              ></div>
+              <div
+                class="envelope-flap-back envelope-liner-pattern absolute inset-0"
+                style="clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);"
+              ></div>
+            </div>
+
+            <!-- Sweeping Shimmer Line Across Envelope (Framer Style) -->
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 overflow-hidden z-[5] pointer-events-none rounded-[3px]"
+            >
+              <div class="envelope-shimmer-band"></div>
+            </div>
+
+            <!-- Split-in-Half Organic Crimson/Burgundy Wax Seal -->
+            <div
+              aria-hidden="true"
+              class="absolute left-1/2 top-[61%] -translate-x-1/2 -translate-y-1/2 z-[7] w-[19%] aspect-square pointer-events-none"
+            >
+              <div class="envelope-seal-left-wrap">
+                <svg viewBox="0 0 100 100" class="envelope-seal-pulse w-full h-full overflow-visible">
+                  <defs>
+                    <radialGradient id="wax-grad-l" cx="38%" cy="32%" r="75%">
+                      <stop offset="0" stop-color="#B1525A" />
+                      <stop offset="0.48" stop-color="#7A2E33" />
+                      <stop offset="1" stop-color="#3B1216" />
+                    </radialGradient>
+                    <radialGradient id="wax-hi-l" cx="32%" cy="28%" r="48%">
+                      <stop offset="0" stop-color="rgba(255,235,225,0.45)" />
+                      <stop offset="1" stop-color="rgba(255,235,225,0)" />
+                    </radialGradient>
+                    <clipPath id="wax-left">
+                      <path d="M0 0 H52 L47 30 L54 52 L46 74 L51 100 H0 Z" />
+                    </clipPath>
+                    <filter id="wax-blur-l" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="0.6" />
+                    </filter>
+                  </defs>
+                  <g clip-path="url(#wax-left)">
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="rgba(40,10,12,0.35)"
+                      transform="translate(1.5 3)"
+                      filter="url(#wax-blur-l)"
+                    />
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="url(#wax-grad-l)"
+                    />
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(30,6,8,0.45)" stroke-width="2.2" />
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,210,200,0.22)" stroke-width="0.8" transform="translate(-0.6 -0.8)" />
+                    <circle cx="50" cy="50" r="25" fill="rgba(30,6,8,0.12)" />
+                    <text x="50" y="59" text-anchor="middle" font-family='"Pinyon Script", cursive' font-size="27" fill="rgba(30,6,8,0.55)" transform="translate(0.6 0.9)">J&amp;M</text>
+                    <text x="50" y="59" text-anchor="middle" font-family='"Pinyon Script", cursive' font-size="27" fill="rgba(255,214,200,0.55)">J&amp;M</text>
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="url(#wax-hi-l)"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="envelope-seal-right-wrap">
+                <svg viewBox="0 0 100 100" class="envelope-seal-pulse w-full h-full overflow-visible">
+                  <defs>
+                    <radialGradient id="wax-grad-r" cx="38%" cy="32%" r="75%">
+                      <stop offset="0" stop-color="#B1525A" />
+                      <stop offset="0.48" stop-color="#7A2E33" />
+                      <stop offset="1" stop-color="#3B1216" />
+                    </radialGradient>
+                    <radialGradient id="wax-hi-r" cx="32%" cy="28%" r="48%">
+                      <stop offset="0" stop-color="rgba(255,235,225,0.45)" />
+                      <stop offset="1" stop-color="rgba(255,235,225,0)" />
+                    </radialGradient>
+                    <clipPath id="wax-right">
+                      <path d="M100 0 H52 L47 30 L54 52 L46 74 L51 100 H100 Z" />
+                    </clipPath>
+                    <filter id="wax-blur-r" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="0.6" />
+                    </filter>
+                  </defs>
+                  <g clip-path="url(#wax-right)">
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="rgba(40,10,12,0.35)"
+                      transform="translate(1.5 3)"
+                      filter="url(#wax-blur-r)"
+                    />
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="url(#wax-grad-r)"
+                    />
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(30,6,8,0.45)" stroke-width="2.2" />
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,210,200,0.22)" stroke-width="0.8" transform="translate(-0.6 -0.8)" />
+                    <circle cx="50" cy="50" r="25" fill="rgba(30,6,8,0.12)" />
+                    <text x="50" y="59" text-anchor="middle" font-family='"Pinyon Script", cursive' font-size="27" fill="rgba(30,6,8,0.55)" transform="translate(0.6 0.9)">J&amp;M</text>
+                    <text x="50" y="59" text-anchor="middle" font-family='"Pinyon Script", cursive' font-size="27" fill="rgba(255,214,200,0.55)">J&amp;M</text>
+                    <path
+                      d="M96.77 50.00 L97.30 54.14 L94.94 57.92 L92.21 61.31 L91.56 65.13 L91.60 69.40 L89.57 72.85 L85.63 74.95 L81.96 76.81 L79.16 79.16 L76.40 81.46 L73.71 83.85 L71.61 87.43 L69.39 91.59 L65.93 93.76 L61.61 93.33 L57.60 93.08 L53.93 94.94 L50.00 96.89 L45.94 96.38 L42.24 94.04 L38.81 91.77 L35.58 89.61 L32.75 86.99 L29.77 85.03 L25.68 84.73 L21.12 84.42 L18.07 81.93 L16.66 77.97 L14.61 74.78 L10.86 72.60 L7.35 69.89 L5.83 66.08 L5.56 61.91 L5.60 57.83 L6.69 53.79 L8.77 50.00 L9.64 46.47 L8.28 42.64 L7.21 38.53 L8.87 35.03 L11.85 32.21 L13.36 28.85 L13.55 24.48 L14.54 20.25 L16.94 16.94 L19.84 14.05 L23.23 11.77 L27.61 11.22 L32.20 11.83 L35.83 11.06 L38.83 8.33 L42.32 6.42 L46.26 7.27 L50.00 8.89 L53.61 8.72 L57.52 7.37 L61.58 6.77 L65.68 6.92 L69.94 7.23 L73.77 8.82 L76.15 12.65 L77.68 17.01 L80.30 19.70 L84.07 21.41 L86.69 24.31 L87.07 28.60 L87.10 32.70 L88.53 35.98 L90.56 39.13 L92.27 42.55 L94.35 46.12 Z"
+                      fill="url(#wax-hi-r)"
+                    />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="envelope-open-btn"
+        type="button"
+        class="envelope-ui-fade relative bg-transparent border-0 border-b border-[#B98A80] pb-2 text-xs uppercase tracking-[0.3em] hover:tracking-[0.36em] text-[#2B2523] transition-all cursor-pointer"
+      >
+        Open the invitation
+      </button>
+
+      <p
+        aria-hidden="true"
+        class="envelope-ui-hint relative text-[10px] uppercase tracking-[0.3em] text-[#8C7B70] -mt-3"
+      >
+        Tap the seal
+      </p>
+    </div>
     <!-- =========================================================
        1. Responsive Sticky Navigation Bar
        ========================================================= -->
@@ -500,8 +1030,14 @@
        ========================================================= -->
     <section
       id="home"
-      class="botanical-hero-bg relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden"
+      class="botanical-hero-bg relative min-h-screen flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 overflow-hidden"
     >
+      <!-- Falling Botanical Petals Canvas -->
+      <canvas
+        id="hero-petals"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 w-full h-full z-[1]"
+      ></canvas>
       <!-- Ambient Floating Botanical Sparkles -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
         <span class="hero-sparkle w-2 h-2 bg-gold-subtle/40" style="left: 12%; top: 72%; --dur: 8s; --delay: 0s"></span>
@@ -595,7 +1131,7 @@
               stroke-linecap="round"
             />
             <path d="M40 36 L40 8" stroke-linecap="round" />
-            <circle cx="40" cy="5" r="2.2" fill="#B89B62" stroke="none" />
+            <circle cx="40" cy="5" r="2.2" fill="#B98A80" stroke="none" />
           </svg>
         </div>
 
@@ -721,6 +1257,18 @@
           </a>
         </div>
       </div>
+
+      <!-- Bottom Scroll Cue -->
+      <a
+        href="#sagai-gallery"
+        class="hidden sm:flex flex-col items-center gap-2.5 absolute bottom-5 left-1/2 -translate-x-1/2 z-10 text-[#6E625D] hover:text-[#4A2528] transition-colors"
+      >
+        <span class="text-[11px] uppercase tracking-[0.28em] font-medium">Scroll</span>
+        <span
+          class="scroll-cue-line w-px h-9"
+          style="background: linear-gradient(#4a2528b3 0%, #4a252800 100%)"
+        ></span>
+      </a>
     </section>
 
     <!-- =========================================================
@@ -754,10 +1302,10 @@
         class="sagai-marquee-wrapper relative max-w-[1440px] mx-auto overflow-hidden"
       >
         <div
-          class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F7F4ED] to-transparent z-10"
+          class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F4EDE4] to-transparent z-10"
         ></div>
         <div
-          class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#F7F4ED] to-transparent z-10"
+          class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#F4EDE4] to-transparent z-10"
         ></div>
 
         <div id="sagai-marquee-track" class="sagai-marquee-track py-2">
@@ -1376,8 +1924,7 @@
                   type="text"
                   required
                   maxlength="120"
-                  placeholder="e.g., Ananya Patel"
-                  class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
+                  class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
                 />
               </div>
 
@@ -1394,8 +1941,7 @@
                   type="email"
                   required
                   maxlength="254"
-                  placeholder="e.g., ananya@example.com"
-                  class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
+                  class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
                 />
               </div>
             </div>
@@ -1497,7 +2043,7 @@
                       name="events"
                       value="Mehendi & Haldi (Feb 10)"
                       checked
-                      class="w-4 h-4 rounded accent-[#4A6352]"
+                      class="w-4 h-4 rounded accent-[#4A2528]"
                     />
                     <span class="text-sm text-charcoal"
                       >Mehendi &amp; Haldi
@@ -1515,7 +2061,7 @@
                       name="events"
                       value="Sangeet Night (Feb 10)"
                       checked
-                      class="w-4 h-4 rounded accent-[#4A6352]"
+                      class="w-4 h-4 rounded accent-[#4A2528]"
                     />
                     <span class="text-sm text-charcoal"
                       >Sangeet Night
@@ -1533,7 +2079,7 @@
                       name="events"
                       value="Wedding Ceremony (Feb 11)"
                       checked
-                      class="w-4 h-4 rounded accent-[#4A6352]"
+                      class="w-4 h-4 rounded accent-[#4A2528]"
                     />
                     <span class="text-sm text-charcoal"
                       >Wedding Ceremony
@@ -1551,7 +2097,7 @@
                       name="events"
                       value="Evening Reception (Feb 11)"
                       checked
-                      class="w-4 h-4 rounded accent-[#4A6352]"
+                      class="w-4 h-4 rounded accent-[#4A2528]"
                     />
                     <span class="text-sm text-charcoal"
                       >Evening Reception
@@ -1561,24 +2107,6 @@
                     >
                   </label>
                 </div>
-              </div>
-
-              <!-- Dietary Preferences -->
-              <div>
-                <label
-                  for="dietary-notes"
-                  class="block text-xs font-medium uppercase tracking-wider text-charcoal-muted mb-2"
-                >
-                  Dietary Preferences or Notes (Optional)
-                </label>
-                <textarea
-                  id="dietary-notes"
-                  name="dietary"
-                  rows="3"
-                  maxlength="500"
-                  placeholder="e.g., Vegetarian, Jain, gluten-free, allergies, or a song request for the Sangeet!"
-                  class="w-full px-4 py-3 rounded-xl bg-ivory-warm border border-sage-border text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-sage-deep/30 focus:border-sage-deep"
-                ></textarea>
               </div>
             </div>
 
@@ -1670,10 +2198,7 @@
                   class="font-medium text-charcoal text-right"
                 ></span>
               </div>
-              <div
-                id="conf-events-row"
-                class="border-b border-sage-border pb-2.5"
-              >
+              <div id="conf-events-row">
                 <span class="text-charcoal-muted block mb-1.5"
                   >Events Selected</span
                 >
@@ -1681,15 +2206,6 @@
                   id="conf-events"
                   class="list-disc list-inside text-charcoal space-y-1 text-xs sm:text-sm"
                 ></ul>
-              </div>
-              <div id="conf-dietary-row">
-                <span class="text-charcoal-muted block mb-1"
-                  >Dietary / Notes</span
-                >
-                <p
-                  id="conf-dietary"
-                  class="text-charcoal text-xs sm:text-sm italic"
-                ></p>
               </div>
             </div>
 
@@ -1865,8 +2381,6 @@
           "— Feb 10, 7:00 PM": "— ૧૦ ફેબ્રુઆરી, સાંજે ૭:૦૦",
           "— Feb 11, 10:30 AM": "— ૧૧ ફેબ્રુઆરી, સવારે ૧૦:૩૦",
           "— Feb 11, 7:30 PM": "— ૧૧ ફેબ્રુઆરી, સાંજે ૭:૩૦",
-          "Dietary Preferences or Notes (Optional)":
-            "ખોરાક અંગેની પસંદગી અથવા નોંધ (વૈકલ્પિક)",
           "Confirm RSVP": "પ્રતિભાવની પુષ્ટિ કરો",
           "Your Response": "તમારો પ્રતિભાવ",
           "Thank You!": "આભાર!",
@@ -1877,7 +2391,6 @@
           Status: "પ્રતિભાવ",
           "Party Size": "મહેમાનોની સંખ્યા",
           "Events Selected": "પસંદ કરેલા પ્રસંગો",
-          "Dietary / Notes": "ખોરાક / નોંધ",
           "Submit Another RSVP": "બીજો પ્રતિભાવ મોકલો",
           "February 11, 2027 • #JagrutiAndMayur":
             "૧૧ ફેબ્રુઆરી, ૨૦૨૭ • #JagrutiAndMayur",
@@ -1887,6 +2400,15 @@
           "Sagai Memories": "સગાઈની યાદગાર પળો",
           "A few cherished moments from our engagement celebration. Tap any photo to view larger.":
             "અમારી સગાઈની ઉજવણીની કેટલીક ખાસ પળો. મોટો ફોટો જોવા કોઈપણ ફોટા પર ક્લિક કરો.",
+          Skip: "છોડો",
+          "You Are Warmly Invited": "શુભ આમંત્રણ",
+          "Open the invitation": "આમંત્રણ ખોલો",
+          "Tap the seal": "સીલ પર ટૅપ કરો",
+          "request the pleasure of your company":
+            "આપને પધારવા હાર્દિક નિમંત્રણ પાઠવે છે",
+          "Tap to open invitation": "આમંત્રણ ખોલવા અહીં ક્લિક કરો",
+          Scroll: "નીચે જુઓ",
+          "Karol & Joravarnagar": "કારોલ અને જોરાવરનગર",
         };
         const reverseTranslations = Object.fromEntries(
           Object.entries(gujaratiTranslations).map(([english, gujarati]) => [
@@ -1959,9 +2481,6 @@
           document
             .getElementById("conf-events-row")
             .classList.toggle("hidden", !isAttending);
-          document
-            .getElementById("conf-dietary-row")
-            .classList.toggle("hidden", !isAttending || !response.dietary);
 
           if (isAttending) {
             const guestCount = Number(response.guests);
@@ -1977,8 +2496,6 @@
                 : event;
               eventsList.appendChild(item);
             });
-            document.getElementById("conf-dietary").textContent =
-              response.dietary;
           }
         }
 
@@ -2033,16 +2550,6 @@
               "aria-label",
               language === "gu" ? "આગળનો ફોટો" : "Next photo",
             );
-          document.getElementById("guest-name").placeholder =
-            language === "gu" ? "દા.ત., અનન્યા પટેલ" : "e.g., Ananya Patel";
-          document.getElementById("guest-email").placeholder =
-            language === "gu"
-              ? "દા.ત., ananya@example.com"
-              : "e.g., ananya@example.com";
-          document.getElementById("dietary-notes").placeholder =
-            language === "gu"
-              ? "દા.ત., શાકાહારી, જૈન, ગ્લૂટન-ફ્રી, એલર્જી અથવા સંગીત માટે ગીતની વિનંતી"
-              : "e.g., Vegetarian, Jain, gluten-free, allergies, or a song request for the Sangeet!";
           renderRsvpConfirmation(lastRsvp);
         }
 
@@ -2133,7 +2640,6 @@
             'input[name="attendance"]:checked',
           ).value;
           const guests = document.getElementById("guest-count").value;
-          const dietary = document.getElementById("dietary-notes").value.trim();
           const checkedEvents = Array.from(
             document.querySelectorAll('input[name="events"]:checked'),
           ).map((el) => el.value);
@@ -2176,7 +2682,7 @@
             email,
             attendance,
             guests: attending ? guests : "",
-            dietary: attending ? dietary : "",
+            dietary: "",
             events: attending ? checkedEvents : [],
           };
           const requestBody = new URLSearchParams({
@@ -2366,6 +2872,165 @@
           revealEls.forEach((el) => revealObserver.observe(el));
         } else {
           revealEls.forEach((el) => el.classList.add("is-visible"));
+        }
+
+        /* 6. Wax-Seal Envelope Intro (5-stage Framer sequence) & Falling Hero Petals */
+        const envelopeIntro = document.getElementById("envelope-intro");
+        const envelopeTrigger = document.getElementById("envelope-trigger");
+        const envelopeOpenBtn = document.getElementById("envelope-open-btn");
+        const envelopeTilt = envelopeTrigger
+          ? envelopeTrigger.querySelector(".envelope-body-tilt")
+          : null;
+        const envelopeSkip = document.getElementById("envelope-skip");
+        const envelopeTimers = [];
+        let envelopeOpened = false;
+
+        function scheduleEnvelopeStage(delay, fn) {
+          envelopeTimers.push(setTimeout(fn, delay));
+        }
+
+        function resetEnvelopeTilt() {
+          if (!envelopeTilt) return;
+          envelopeTilt.style.setProperty("--env-rx", "0deg");
+          envelopeTilt.style.setProperty("--env-ry", "0deg");
+        }
+
+        function openEnvelopeIntro(immediate = false) {
+          if (envelopeOpened) return;
+          envelopeOpened = true;
+          envelopeTimers.splice(0).forEach(clearTimeout);
+          resetEnvelopeTilt();
+
+          if (!envelopeIntro || immediate) {
+            document.body.classList.add("envelope-opened");
+            if (envelopeIntro) envelopeIntro.classList.add("is-dismissed");
+            return;
+          }
+
+          // Stage 1 (0ms): crack — split wax seal drops down, UI fades out
+          envelopeIntro.classList.add("is-cracking");
+
+          // Stage 2 (550ms): flap — 3D top flap swings open
+          scheduleEnvelopeStage(550, () => {
+            envelopeIntro.classList.add("is-flap");
+          });
+
+          // Stage 3 (1500ms): letter — envelope shifts down 32%, card glides up 95%
+          scheduleEnvelopeStage(1500, () => {
+            envelopeIntro.classList.add("is-letter");
+          });
+
+          // Stage 4 (2900ms): reveal — gentle zoom & crossfade to hero page
+          scheduleEnvelopeStage(2900, () => {
+            envelopeIntro.classList.add("is-reveal");
+            document.body.classList.add("envelope-opened");
+          });
+
+          // Stage 5 (3900ms): gone — hide overlay completely
+          scheduleEnvelopeStage(3900, () => {
+            envelopeIntro.classList.add("is-dismissed");
+          });
+        }
+
+        if (prefersReducedMotion) {
+          openEnvelopeIntro(true);
+        } else {
+          if (envelopeTilt) {
+            window.addEventListener("pointermove", (e) => {
+              if (envelopeOpened || e.pointerType !== "mouse") return;
+              const ry = ((e.clientX / window.innerWidth) - 0.5) * 10;
+              const rx = -((e.clientY / window.innerHeight) - 0.5) * 8;
+              envelopeTilt.style.setProperty("--env-rx", `${rx.toFixed(2)}deg`);
+              envelopeTilt.style.setProperty("--env-ry", `${ry.toFixed(2)}deg`);
+            });
+          }
+          if (envelopeTrigger) {
+            envelopeTrigger.addEventListener("click", () => openEnvelopeIntro(false));
+            envelopeTrigger.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openEnvelopeIntro(false);
+              }
+            });
+          }
+          if (envelopeOpenBtn) {
+            envelopeOpenBtn.addEventListener("click", () => openEnvelopeIntro(false));
+          }
+          if (envelopeSkip) {
+            envelopeSkip.addEventListener("click", () => openEnvelopeIntro(true));
+          }
+        }
+
+        const petalsCanvas = document.getElementById("hero-petals");
+        if (
+          petalsCanvas &&
+          typeof petalsCanvas.getContext === "function" &&
+          !prefersReducedMotion &&
+          typeof requestAnimationFrame === "function"
+        ) {
+          const ctx = petalsCanvas.getContext("2d");
+          if (ctx) {
+            const palette = [
+              "rgba(234, 215, 207, 0.72)",
+              "rgba(185, 138, 128, 0.36)",
+              "rgba(255, 253, 249, 0.8)",
+              "rgba(142, 154, 132, 0.28)",
+            ];
+            let width = 0;
+            let height = 0;
+            const petals = Array.from({ length: 18 }, (_, idx) => ({
+              x: Math.random(),
+              y: Math.random(),
+              rx: 5 + (idx % 4) * 1.8,
+              ry: 2.8 + (idx % 3) * 1.1,
+              vy: 0.35 + (idx % 5) * 0.12,
+              vx: ((idx % 2 === 0 ? 1 : -1) * (0.15 + (idx % 3) * 0.08)),
+              rot: (idx * 0.7) % (Math.PI * 2),
+              vrot: ((idx % 2 === 0 ? 1 : -1) * 0.012),
+              swayPhase: idx * 0.9,
+              color: palette[idx % palette.length],
+            }));
+
+            function resizePetals() {
+              const parent = petalsCanvas.parentElement;
+              if (!parent) return;
+              width = petalsCanvas.width = parent.clientWidth || 1200;
+              height = petalsCanvas.height = parent.clientHeight || 800;
+            }
+            resizePetals();
+            window.addEventListener("resize", resizePetals, { passive: true });
+
+            function drawPetals() {
+              const scrollTop =
+                window.scrollY || document.documentElement.scrollTop || 0;
+              if (!document.hidden && scrollTop < height + 120 && width > 0) {
+                ctx.clearRect(0, 0, width, height);
+                petals.forEach((p) => {
+                  p.swayPhase += 0.015;
+                  p.y += p.vy / height;
+                  p.x += (p.vx + Math.sin(p.swayPhase) * 0.25) / width;
+                  p.rot += p.vrot;
+                  if (p.y > 1.05) {
+                    p.y = -0.05;
+                    p.x = Math.random();
+                  }
+                  if (p.x > 1.05) p.x = -0.05;
+                  if (p.x < -0.05) p.x = 1.05;
+
+                  ctx.save();
+                  ctx.translate(p.x * width, p.y * height);
+                  ctx.rotate(p.rot);
+                  ctx.fillStyle = p.color;
+                  ctx.beginPath();
+                  ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.restore();
+                });
+              }
+              requestAnimationFrame(drawPetals);
+            }
+            requestAnimationFrame(drawPetals);
+          }
         }
       })();
     </script>
